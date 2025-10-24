@@ -199,7 +199,7 @@ describe('IntelligentContextManager', () => {
       // Add 50 messages
       for (let i = 0; i < 50; i++) {
         messages.push({
-          role: (i % 2 === 0 ? 'user' : 'assistant') as const,
+          role: (i % 2 === 0 ? 'user' : 'assistant') as 'user' | 'assistant',
           content: `Message ${i}`,
           timestamp: now + i * 1000
         });
