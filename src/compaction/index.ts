@@ -163,8 +163,8 @@ function logCompactionMetrics(metrics: any): void {
   console.log('[Enhanced Compaction] Metrics:', metrics);
 
   // Example: send to telemetry service
-  if (typeof globalThis.telemetry !== 'undefined') {
-    globalThis.telemetry.track('compaction', metrics);
+  if (typeof (globalThis as any).telemetry !== 'undefined') {
+    (globalThis as any).telemetry.track('compaction', metrics);
   }
 }
 
@@ -195,8 +195,8 @@ export function setupEnhancedCompaction(config: EnhancedCompactionConfig): void 
   console.log('[Enhanced Compaction] Setting up with config:', config);
 
   // Register the hook
-  if (typeof globalThis.registerHook !== 'undefined') {
-    globalThis.registerHook('PreCompact', enhancedPreCompactHook);
+  if (typeof (globalThis as any).registerHook !== 'undefined') {
+    (globalThis as any).registerHook('PreCompact', enhancedPreCompactHook);
   }
 
   // Setup telemetry if enabled
